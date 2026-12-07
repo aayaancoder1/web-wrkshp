@@ -27,7 +27,30 @@ app.get("/api/users", function(req, res){
     res.status(200).json(users);
 });
 
+function findIndex(id){
+    for(var i = 0; i < users.length; i++){
+        if(users[i].id === id){
+            return i;
+        }
+    }
+    return -1;
+}
+app.get("/api/users/:id", function(req, res){
+    var id = Number(req.params.id);
+    var index = findIndex(id);
+    if(index === -1){
+        res.status(404).json({message: "User not found"});
+    }
+    return res.status(200).json(users[index]);
+})
+
+
 app.post("/api/users", function(req, res){
+    if(!req.body.name || !req.body.image || !req.body.gender){
+        res.status(400).json({message: "Please provide name, image and gender"});
+        return;
+    }
+    
     const newUser = {
         "id": newId++,
         "name": req.body.name,
