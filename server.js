@@ -63,6 +63,29 @@ app.post("/api/users", function(req, res){
     });
 });
 
+app.patch("/api/users/:id", function(req, res){
+    var id = Number(req.params.id);
+    var index = findIndex(id);
+    if(index == -1){
+        return response.status(404).json({
+            message: "User not found"
+        });
+    }
+    if(req.body.name){
+        users[index].name = req.body.name;
+    }
+    if(req.body.image){
+        users[index].image = req.body.image;
+    }
+    if(req.body.gender){
+        users[index].gender = req.body.gender;
+    }
+    res.status(200).json({
+        message: "User updated successfully",
+        user: users[index]
+    });
+});
+
 app.listen(port, function(){
     console.log("Server is running on port 3000");
 });
