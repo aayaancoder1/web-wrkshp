@@ -86,6 +86,20 @@ app.patch("/api/users/:id", function(req, res){
     });
 });
 
+app.delete("/api/users/:id", function(req, res){
+    var id = Number(req.params.id);
+    var index = findIndex(id);
+    if(index == -1){
+        return res.status(404).json({
+            message: "User not found"
+        })
+    }
+    users.splice(index, 1);
+    res.status(200).json({
+        message: "User deleted successfully"
+    });
+});
+
 app.listen(port, function(){
     console.log("Server is running on port 3000");
 });
