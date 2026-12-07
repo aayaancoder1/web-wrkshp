@@ -35,6 +35,19 @@ function findIndex(id){
     }
     return -1;
 }
+
+app.get("/api/users/:id", function(req, res){
+    var id = Number(req.params.id);
+    var index = Math.floor(Math.random() * users.length);
+    var user = users[index];
+    if(!user){
+        return res.status(404).json({
+            message: "User not found"
+        })
+    }
+    res.status(200).json(user);
+});
+
 app.get("/api/users/:id", function(req, res){
     var id = Number(req.params.id);
     var index = findIndex(id);
@@ -99,6 +112,7 @@ app.delete("/api/users/:id", function(req, res){
         message: "User deleted successfully"
     });
 });
+
 
 app.listen(port, function(){
     console.log("Server is running on port 3000");
