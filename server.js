@@ -3,6 +3,7 @@ const app = express();
 const port = process.env.PORT || 3000;
 
 app.use(express.static("frontend"));
+app.use(express.json());
 
 const users = [
     {
@@ -18,6 +19,7 @@ const users = [
         "gender": "female"
     }
 ]
+var newId = 3;
 app.get("/api/users", function(req, res){
     if(users.length === 0){
         res.status(404).json({message: "No users found"});
@@ -25,7 +27,18 @@ app.get("/api/users", function(req, res){
     res.status(200).json(users);
 });
 
-
+app.post("/api/users", function(req, res){
+    const newUser = {
+        "id": newId++,
+        "name": req.body.name,
+        "image" : req.body.image,
+        "gender": req.body.gender
+    };
+    users.push(newUser);
+    res.status(201).json({
+        message: "User added successfully",
+    });
+});
 
 app.listen(port, function(){
     console.log("Server is running on port 3000");
